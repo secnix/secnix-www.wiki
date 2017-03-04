@@ -2,7 +2,7 @@
 
 The database in use is MariaDB, which is a community fork of MySQL. 
 
-In order to access the database, one needs to have the MariaDB 10.1 client. You can install this via the RedHat software collections. 
+In order to access the database, one needs to have the MariaDB 10.1 client. You can install this via the [RedHat Software Collections](https://developers.redhat.com/blog/2015/06/29/maintain-software-collections-easily-on-thousands-of-machines-using-scl-register/). 
 
 ```
 $ sudo yum install rh-mariadb101
