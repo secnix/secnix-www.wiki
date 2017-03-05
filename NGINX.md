@@ -1,0 +1,1 @@
+Secnix Systems uses NGINX as a reverse proxy for WordPress and other static content. 
