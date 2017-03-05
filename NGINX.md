@@ -1,1 +1,1 @@
-Secnix Systems uses NGINX as a reverse proxy for WordPress and other static content. 
+Secnix Systems uses NGINX as a [reverse proxy for WordPress](https://theshipyard.se/nginx-fastcgi-cache-for-wordpress/) and other static content. 
