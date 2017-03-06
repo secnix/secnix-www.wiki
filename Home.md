@@ -17,14 +17,110 @@ $ git clone git@github.com/secnix/secnix-www.git
 $ cd secnix-www
 $ vagrant up
 ...
+==> default: + cd /vagrant/ansible
+==> default: + ansible-playbook '--private-key=~vagrant/.ssh/id_rsa' -i hosts/development -u vagrant secnix-www-dev.yml
+==> default:  [WARNING]: Not prompting as we are not in interactive mode
+==> default:
+==> default: PLAY [all] *********************************************************************
+==> default:
+==> default: TASK [setup] *******************************************************************
+==> default: ok: [localhost]
+==> default:
+==> default: TASK [common : Register to RHEL and Auto-Consume Subscription(s)] **************
+==> default: skipping: [localhost]
+==> default:
+==> default: TASK [common : Update all packages] ********************************************
+==> default: ok: [localhost]
+==> default:
+==> default: TASK [common : Create the secnix user] *****************************************
+==> default: changed: [localhost]
+==> default:
+==> default: PLAY [frontend] ****************************************************************
+==> default:
+==> default: TASK [setup] *******************************************************************
+==> default: ok: [localhost]
+==> default:
+==> default: TASK [nginx : Create /etc/nginx directories] ***********************************
+==> default: changed: [localhost] => (item=sites-enabled)
+==> default: changed: [localhost] => (item=global)
+==> default:
+==> default: TASK [nginx : Place the nginx configuration files] *****************************
+==> default: changed: [localhost] => (item=nginx.conf)
+==> default: changed: [localhost] => (item=fastcgi.conf)
+==> default: changed: [localhost] => (item=mime.types)
+==> default:
+==> default: TASK [nginx : Place the nginx global configuration files] **********************
+==> default: changed: [localhost] => (item=restrictions.conf)
+==> default:
+==> default: TASK [nginx : Place the sites-enabled configuration files] *********************
+==> default: changed: [localhost] => (item=example.com)
+==> default:
+==> default: TASK [nginx : Create the nginx log directory] **********************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [nginx : Place the nginx systemd service file] ****************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [nginx : Place the nginx systemd socket file] *****************************
+==> default: changed: [localhost]
+==> default:
 ==> default: TASK [nginx : update systemd] **************************************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [nginx : Allow port 80/tcp from public] ***********************************
 ==> default: changed: [localhost]
 ==> default:
 ==> default: TASK [nginx : enable and start secnix-nginx] ***********************************
 ==> default: changed: [localhost]
 ==> default:
+==> default: PLAY [wpdb] ********************************************************************
+==> default:
+==> default: TASK [setup] *******************************************************************
+==> default: ok: [localhost]
+==> default:
+==> default: TASK [mariadb : Create the mysql group] ****************************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [mariadb : Create the mysql user] *****************************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [mariadb : Create the database volume] ************************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [mariadb : Set correct context on the volume] *****************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [mariadb : Set the mariadb systemd service file] **************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [mariadb : systemctl daemon-reload] ***************************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [mariadb : Enable port 3306/tcp public] ***********************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [mariadb : Enable and start mariadb] **************************************
+==> default: changed: [localhost]
+==> default:
+==> default: PLAY [wordpress] ***************************************************************
+==> default:
+==> default: TASK [setup] *******************************************************************
+==> default: ok: [localhost]
+==> default:
+==> default: TASK [wordpress : Set the secnix-wordpress systemd file] ***********************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [wordpress : systemctl daemon-reload] *************************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [wordpress : Enable port 9000/tcp public] *********************************
+==> default: changed: [localhost]
+==> default:
+==> default: TASK [wordpress : Enable and start secnix-wordpress] ***************************
+==> default: changed: [localhost]
+==> default:
 ==> default: PLAY RECAP *********************************************************************
-==> default: localhost                  : ok=8    changed=5    unreachable=0    failed=0
+==> default: localhost                  : ok=28   changed=23   unreachable=0    failed=0
 ==> default: + cleanup
 ==> default: + yum clean all
 ==> default: Loaded plugins: fastestmirror, product-id, search-disabled-repos, subscription-
@@ -61,12 +157,10 @@ $ vagrant up
     default: Running: inline script
 ==> default: ++ ifup eth1
 ==> default: ++ systemctl stop secnix-nginx.service
-==> default: ++ systemctl start secnix-nginx.service
-==> default: Running provisioner: shell...
-    default: Running: inline script
-==> default: ++ ifup eth1
-==> default: RTNETLINK answers: File exists
-==> default: ++ systemctl stop secnix-nginx.service
+==> default: ++ systemctl stop secnix-wordpress.service
+==> default: ++ systemctl stop secnix-mariadb.service
+==> default: ++ systemctl start secnix-mariadb.service
+==> default: ++ systemctl start secnix-wordpress.service
 ==> default: ++ systemctl start secnix-nginx.service
 ```
 
@@ -81,6 +175,22 @@ $ vagrant ssh
        valid_lft forever preferred_lft forever
     inet6 fe80::a00:27ff:fef3:4fb/64 scope link
        valid_lft forever preferred_lft forever
+```
+
+Finally, you can halt and reload the box and everything will return as it was configured as well as retain any changes you have made. 
+
+```
+$ vagrant reload
+...
+==> default: Running provisioner: shell...
+    default: Running: inline script
+==> default: ++ ifup eth1
+==> default: ++ systemctl stop secnix-nginx.service
+==> default: ++ systemctl stop secnix-wordpress.service
+==> default: ++ systemctl stop secnix-mariadb.service
+==> default: ++ systemctl start secnix-mariadb.service
+==> default: ++ systemctl start secnix-wordpress.service
+==> default: ++ systemctl start secnix-nginx.service
 ```
 
 ### Docker
