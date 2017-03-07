@@ -17,7 +17,6 @@ $ git clone git@github.com/secnix/secnix-www.git
 $ cd secnix-www
 $ vagrant up
 ...
-==> default: + cd /vagrant/ansible
 ==> default: + ansible-playbook '--private-key=~vagrant/.ssh/id_rsa' -i hosts/development -u vagrant secnix-www-dev.yml
 ==> default:  [WARNING]: Not prompting as we are not in interactive mode
 ==> default:
@@ -139,13 +138,14 @@ $ vagrant up
     default: Adapter 1: nat
     default: Adapter 2: hostonly
 ==> default: Forwarding ports...
-    default: 22 (guest) => 2222 (host) (adapter 1)
+    default: 22 (guest) => 2200 (host) (adapter 1)
 ==> default: Running 'pre-boot' VM customizations...
 ==> default: Booting VM...
 ==> default: Waiting for machine to boot. This may take a few minutes...
-    default: SSH address: 127.0.0.1:2222
+    default: SSH address: 127.0.0.1:2200
     default: SSH username: vagrant
     default: SSH auth method: private key
+    default: Warning: Remote connection disconnect. Retrying...
 ==> default: Machine booted and ready!
 ==> default: Checking for guest additions in VM...
 ==> default: Configuring and enabling network interfaces...
@@ -155,13 +155,21 @@ $ vagrant up
 ==> default: flag to force provisioning. Provisioners marked to run always will still run.
 ==> default: Running provisioner: shell...
     default: Running: inline script
-==> default: ++ ifup eth1
+==> default: +++ cat /sys/class/net/eth1/operstate
+==> default: ++ isup=down
+==> default: ++ '[' down '!=' up ']'
 ==> default: ++ systemctl stop secnix-nginx.service
 ==> default: ++ systemctl stop secnix-wordpress.service
 ==> default: ++ systemctl stop secnix-mariadb.service
+==> default: ++ ifup eth1
 ==> default: ++ systemctl start secnix-mariadb.service
 ==> default: ++ systemctl start secnix-wordpress.service
 ==> default: ++ systemctl start secnix-nginx.service
+==> default: Running provisioner: shell...
+    default: Running: inline script
+==> default: +++ cat /sys/class/net/eth1/operstate
+==> default: ++ isup=up
+==> default: ++ '[' up '!=' up ']'
 ```
 
 At this point, the contents of the secnix-www/site directory are available on http://192.168.33.10 from the host machine. If you were so inclined, you can enter the box and edit/make changes to commit.
