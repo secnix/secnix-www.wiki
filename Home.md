@@ -192,13 +192,9 @@ $ vagrant reload
 ...
 ==> default: Running provisioner: shell...
     default: Running: inline script
-==> default: ++ ifup eth1
-==> default: ++ systemctl stop secnix-nginx.service
-==> default: ++ systemctl stop secnix-wordpress.service
-==> default: ++ systemctl stop secnix-mariadb.service
-==> default: ++ systemctl start secnix-mariadb.service
-==> default: ++ systemctl start secnix-wordpress.service
-==> default: ++ systemctl start secnix-nginx.service
+==> default: +++ cat /sys/class/net/eth1/operstate
+==> default: ++ isup=up
+==> default: ++ '[' up '!=' up ']'
 ```
 
 ### Docker
