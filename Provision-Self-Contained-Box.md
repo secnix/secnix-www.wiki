@@ -1,6 +1,6 @@
 It is in one's best interests to provision a box that is completely self contained. While this box bootstrap ensures one will have the latest and greatest, there are times where upstream congestion or bandwidth limitations -- amongst other things -- will cause delays in successful provisioning. 
 
-Therefore, a `Vagrantfile.bootstrap` is supplied in the repository to enable one to create the self-contained box for faster use. In order to create a self-contained box, issue the following from an up-to-date clone of secnix-www.get repo:
+Therefore, a `Vagrantfile.bootstrap` is supplied in the repository to enable one to create the self-contained box for faster use. In order to create a self-contained box, issue the following from an up-to-date clone of `secnix-www.git` repo:
 
 ```
 $ vagrant up 
@@ -63,6 +63,6 @@ $ vagrant up
 ...
 ```
 
-You can now point our browser to the same IP and domain name given the environment will be the same. If you need to update the box for any reason, you will need to delete the locally cached version which is always version `0` as well as the `packacge.box` file created earlier.
+You can now point our browser to the same IP and domain name given the environment will be the same. If you need to update the box for any reason, you will need to delete the locally cached version which is always version `0` as well as the `package.box` file created earlier.
 
 And, there is always a recent version available from the Vagrant catalog as well if you don't need to bootstrap and package your own box!
