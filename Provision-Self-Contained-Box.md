@@ -65,4 +65,4 @@ $ vagrant up
 
 You can now point our browser to the same IP and domain name given the environment will be the same. If you need to update the box for any reason, you will need to delete the locally cached version which is always version `0` as well as the `package.box` file created earlier.
 
-And, there is always a recent version available from the Vagrant catalog as well if you don't need to bootstrap and package your own box!
+And, there is always a [recent version available from the Vagrant catalog](https://atlas.hashicorp.com/secnix/boxes/secnix-www/) as well if you don't need to bootstrap and package your own box!
