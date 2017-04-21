@@ -3,3 +3,5 @@ Secnix Systems uses NGINX as a [reverse proxy for WordPress](https://theshipyard
 In order to send email, we use G Suite:
 
 https://support.google.com/a/answer/176600?hl=en
+
+https://support.rackspace.com/how-to/install-nginx-and-php-fpm-running-on-unix-file-sockets/
